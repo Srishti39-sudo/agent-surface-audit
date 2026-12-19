@@ -1,0 +1,3546 @@
+{
+  "evidence_id": "ev_f6b2b1bd358946ad9b5de8af49e7c4f74af374e56728b4fad357ff86435c8282",
+  "subject": {
+    "name": "safe-agent",
+    "digest": {
+      "sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2"
+    },
+    "local_path": "/Users/mysterymaven/Projects/agent-surface-audit/fixtures/safe-agent",
+    "format": "directory",
+    "architecture": null
+  },
+  "provider": {
+    "id": "rea-javascript-application",
+    "name": "REA JavaScript application analyzer",
+    "version": "1"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.javascript-application-analysis",
+  "operation": "analyze_javascript_application",
+  "parameters": {
+    "input_path": "/Users/mysterymaven/Projects/agent-surface-audit/fixtures/safe-agent",
+    "format": "auto",
+    "integrity_policy": "fail"
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "input_path": "/Users/mysterymaven/Projects/agent-surface-audit/fixtures/safe-agent",
+    "format": "directory",
+    "root_artifact_sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2",
+    "inventory_manifest_id": "agm_f2a4c024b616e94bdac8717a8298546bee75e94278fe0a9c43827b6d05a04129",
+    "inventory_graph_sha256": "1b4154ca2a47ff804b2930a59927e3b666602b58f75f31e82665de04a297b9f5",
+    "integrity_contradictions": [],
+    "graph": {
+      "schema": "JavaScriptApplicationGraph",
+      "root_node_ids": [
+        "jag_node_11bccd420d1b38654b0717ad51f8ce81e1e837e378b19a8fef6711269654ac97"
+      ],
+      "nodes": [
+        {
+          "node_id": "jag_node_11bccd420d1b38654b0717ad51f8ce81e1e837e378b19a8fef6711269654ac97",
+          "kind": "package",
+          "identity": {
+            "strategy": "artifact-local-key",
+            "stability": "artifact-version",
+            "artifact_sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+            "namespace": "package-json",
+            "key": "package.json"
+          },
+          "observations": [
+            {
+              "label": "safe-agent-fixture",
+              "source_map_reference": null,
+              "properties": {
+                "path": "package.json",
+                "name": "safe-agent-fixture",
+                "version": "1.0.0",
+                "main": "index.js",
+                "main_status": "declared",
+                "renderer": null,
+                "parse_status": "included"
+              },
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+                  "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "package.json"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "parse-package-json",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_87c72d79f8b91ca3825a74fbd101782f2c72fcaac986f77e721ca335e9fc1b36",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_5cc5ee21d29bfe143a16003df4da28cfff27be073b6ece3abf5d802ed6024330",
+          "kind": "electron-main",
+          "identity": {
+            "strategy": "artifact-local-key",
+            "stability": "artifact-version",
+            "artifact_sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+            "namespace": "electron-role",
+            "key": "electron-main:package-entrypoint:index.js"
+          },
+          "observations": [
+            {
+              "label": "index.js",
+              "source_map_reference": null,
+              "properties": {
+                "declared_path": "index.js",
+                "resolution_context": "package-entrypoint",
+                "resolved_path": "index.js",
+                "resolution_status": "resolved",
+                "limitations": [],
+                "mechanism": "package.json:main"
+              },
+              "evidence": {
+                "authority": "static-relationship-inference",
+                "state": "inferred",
+                "confidence": "high",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+                  "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "package.json"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "discover-electron-entrypoint",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Static syntax does not prove that this relationship executes at runtime."
+                ],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_beb59a74957f326c15b4dca5cac11ca9b3ac2703392106559864ef42b69d1de8",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_665648fc508fb22e2885132833b958e82d899f60f2362d30f8f52ee48a5436bc",
+          "kind": "javascript-asset",
+          "identity": {
+            "strategy": "content-digest",
+            "stability": "global-exact",
+            "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+          },
+          "observations": [
+            {
+              "label": "index.js",
+              "source_map_reference": null,
+              "properties": {
+                "file_occurrence": {
+                  "container_sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2",
+                  "path": "index.js",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "path": "index.js",
+                "bytes": 269,
+                "inventory_artifact_id": "art_1289e9f326eb0d481eacd4f900dfeb21938ee58a2262fd08529ea49a2569a1b2",
+                "unpacked": false,
+                "file_kind": "javascript",
+                "text_status": "included",
+                "parse_status": "complete",
+                "analysis_coverage": {
+                  "syntax": {
+                    "status": "complete",
+                    "error_count": 0
+                  },
+                  "semantics": {
+                    "unknown_findings": 0,
+                    "uncertainty": []
+                  },
+                  "examination": {
+                    "status": "complete",
+                    "semantic_resource_limits": [],
+                    "electron_call_paths_limited": false
+                  },
+                  "applicability": {
+                    "electron": "unknown"
+                  }
+                },
+                "json_parse_status": null,
+                "json_top_level_keys": [],
+                "omitted_json_top_level_keys": 0,
+                "vendor_markers": []
+              },
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "index.js"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "inventory-relevant-file",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_c0324ebbda15fd038f6621dd2d52df6d1357befae361e1614f93754b9275e8e4",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_676f879d59fa5b565eff2bed78aa60ac1479a03f48668553d74951a180284a85",
+          "kind": "artifact",
+          "identity": {
+            "strategy": "content-digest",
+            "stability": "global-exact",
+            "sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2"
+          },
+          "observations": [
+            {
+              "label": "artifact root",
+              "source_map_reference": null,
+              "properties": {
+                "format": "directory",
+                "bytes": 0,
+                "inventory_manifest_id": "agm_f2a4c024b616e94bdac8717a8298546bee75e94278fe0a9c43827b6d05a04129",
+                "inventory_graph_sha256": "1b4154ca2a47ff804b2930a59927e3b666602b58f75f31e82665de04a297b9f5",
+                "inventory_artifact_id": "art_eb8ad9a14823f6e3309b90f1bc6dccbc4e1dbc17d11d542d563b76836c7cebf0"
+              },
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2",
+                  "sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "artifact-root"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "inventory-root",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "artifact-root is a path-independent alias; the application result retains the canonical local input path."
+                ],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_234ed003d823448a57bc97b11c0e6fc5758abab458fc3dd2d94d02de7d6e7e17",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_92bf90f6c45f3534052b4ebc56f2cbd51d69abc7fa4b78f7d798fa80487785f0",
+          "kind": "javascript-module",
+          "identity": {
+            "strategy": "artifact-local-key",
+            "stability": "artifact-version",
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "namespace": "unresolved-reference",
+            "key": "require:path"
+          },
+          "observations": [
+            {
+              "label": "path",
+              "source_map_reference": null,
+              "properties": {
+                "reference_kind": "require",
+                "specifier": "path",
+                "expression": null,
+                "resolution": "unresolved",
+                "resolution_status": "external"
+              },
+              "evidence": {
+                "authority": "static-relationship-inference",
+                "state": "inferred",
+                "confidence": "low",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 3,
+                      "column": 13
+                    },
+                    "end": {
+                      "line": 3,
+                      "column": 28
+                    },
+                    "kind": "source-range",
+                    "source": "index.js"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "resolve-static-reference",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Static syntax does not prove that this relationship executes at runtime.",
+                  "The bare specifier is a Node builtin or invalid package name.",
+                  "The static reference could not be resolved within the inventoried artifact."
+                ],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_73166b2c5d8b487b2a7dcac7c100a9af5545bba0fc49f7b8f05ae5eaa240e127",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_b1fd2e04d8f9ea41722341d564fe7ccdb6f6c8861254b578ecb4b2cd9d5c0f01",
+          "kind": "javascript-module",
+          "identity": {
+            "strategy": "artifact-local-key",
+            "stability": "artifact-version",
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "namespace": "unresolved-semantic-module",
+            "key": "external:path"
+          },
+          "observations": [
+            {
+              "label": "path",
+              "source_map_reference": null,
+              "properties": {
+                "semantic_role": "module-reference",
+                "declared_specifier": "path",
+                "resolution_status": "external"
+              },
+              "evidence": {
+                "authority": "static-relationship-inference",
+                "state": "inferred",
+                "confidence": "low",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 3,
+                      "column": 6
+                    },
+                    "end": {
+                      "line": 3,
+                      "column": 28
+                    },
+                    "kind": "source-range",
+                    "source": "index.js"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "retain-unresolved-semantic-module",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Cross-function mutation and dynamic property resolution remain unknown.",
+                  "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+                  "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+                  "Return sites include only direct callable returns; nested callable returns remain separate.",
+                  "Static syntax does not prove that this relationship executes at runtime.",
+                  "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+                ],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_edcb3a6efcbb3284dcdcf42db422ff2389e96e283f485c97cafb4be5783c6a7d",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_bfdff61ba9733c671f9b03e9cc7f9354521b46a33325b4fc4191901ca2709f12",
+          "kind": "javascript-module",
+          "identity": {
+            "strategy": "artifact-local-key",
+            "stability": "artifact-version",
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "namespace": "source-module",
+            "key": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2:index.js"
+          },
+          "observations": [
+            {
+              "label": "index.js",
+              "source_map_reference": null,
+              "properties": {
+                "semantic_role": "source-module",
+                "file_occurrence": {
+                  "container_sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2",
+                  "path": "index.js",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "source_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+                "path": "index.js",
+                "logical_module_key": "index.js",
+                "module_format": "commonjs",
+                "import_relationships": 2,
+                "type_relationships": 0,
+                "export_relationships": 0,
+                "export_names": [],
+                "type_export_names": [],
+                "omitted_export_names": 0
+              },
+              "evidence": {
+                "authority": "ast-static-analysis",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 1,
+                      "column": 0
+                    },
+                    "end": {
+                      "line": 7,
+                      "column": 0
+                    },
+                    "kind": "source-range",
+                    "source": "index.js"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "recover-source-module",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Cross-function mutation and dynamic property resolution remain unknown.",
+                  "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+                  "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+                  "Return sites include only direct callable returns; nested callable returns remain separate.",
+                  "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+                ],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_df38a0b9e94225a0956751449b5e3279c5e4e8f25a766e2e6aebdbb5d60deb09",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_ea4114c53f9b2a44792150a4b4c4d407afb0d53b1086236e029ceb1f9f90ee86",
+          "kind": "artifact",
+          "identity": {
+            "strategy": "content-digest",
+            "stability": "global-exact",
+            "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+          },
+          "observations": [
+            {
+              "label": "package.json",
+              "source_map_reference": null,
+              "properties": {
+                "file_occurrence": {
+                  "container_sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2",
+                  "path": "package.json",
+                  "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+                },
+                "path": "package.json",
+                "bytes": 172,
+                "inventory_artifact_id": "art_ad4b6b7179e7849373b5b44d3a988f0f816b9e958b8b7bddaa94e3e1a744ee47",
+                "unpacked": false,
+                "file_kind": "package-json",
+                "text_status": "included",
+                "parse_status": null,
+                "json_parse_status": null,
+                "json_top_level_keys": [],
+                "omitted_json_top_level_keys": null,
+                "vendor_markers": []
+              },
+              "evidence": {
+                "authority": "artifact-bytes",
+                "state": "observed",
+                "confidence": "exact",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+                  "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "kind": "artifact-path",
+                    "path": "package.json"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "inventory-relevant-file",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_7aa5c1f5c0c0052dc3eed694d6c1bbc4495009b6cb3d5337fe4c84435165a217",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_f53577bdce77e712fe1744b24ce6e5d3b4be3a6a6a8dd6a47995f70bdf59aff4",
+          "kind": "javascript-module",
+          "identity": {
+            "strategy": "artifact-local-key",
+            "stability": "artifact-version",
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "namespace": "unresolved-semantic-module",
+            "key": "external:fs"
+          },
+          "observations": [
+            {
+              "label": "fs",
+              "source_map_reference": null,
+              "properties": {
+                "semantic_role": "module-reference",
+                "declared_specifier": "fs",
+                "resolution_status": "external"
+              },
+              "evidence": {
+                "authority": "static-relationship-inference",
+                "state": "inferred",
+                "confidence": "low",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 2,
+                      "column": 6
+                    },
+                    "end": {
+                      "line": 2,
+                      "column": 24
+                    },
+                    "kind": "source-range",
+                    "source": "index.js"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "retain-unresolved-semantic-module",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Cross-function mutation and dynamic property resolution remain unknown.",
+                  "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+                  "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+                  "Return sites include only direct callable returns; nested callable returns remain separate.",
+                  "Static syntax does not prove that this relationship executes at runtime.",
+                  "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+                ],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_b7bebffca724c409b10089d4a26f311bc5990638946db77c71a6f722bb3f61c5",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        },
+        {
+          "node_id": "jag_node_fc241b3df64c7b726327aa090fc95d66a83f18e80cb6250ab5bcaa5a30ce820f",
+          "kind": "javascript-module",
+          "identity": {
+            "strategy": "artifact-local-key",
+            "stability": "artifact-version",
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "namespace": "unresolved-reference",
+            "key": "require:fs"
+          },
+          "observations": [
+            {
+              "label": "fs",
+              "source_map_reference": null,
+              "properties": {
+                "reference_kind": "require",
+                "specifier": "fs",
+                "expression": null,
+                "resolution": "unresolved",
+                "resolution_status": "external"
+              },
+              "evidence": {
+                "authority": "static-relationship-inference",
+                "state": "inferred",
+                "confidence": "low",
+                "artifact": {
+                  "available": true,
+                  "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+                  "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+                },
+                "location": {
+                  "available": true,
+                  "value": {
+                    "start": {
+                      "line": 2,
+                      "column": 11
+                    },
+                    "end": {
+                      "line": 2,
+                      "column": 24
+                    },
+                    "kind": "source-range",
+                    "source": "index.js"
+                  }
+                },
+                "extractor": {
+                  "name": "rea-javascript-artifact-reconstruction",
+                  "version": "1",
+                  "operation": "resolve-static-reference",
+                  "executable_sha256": null
+                },
+                "coverage": {
+                  "status": "complete",
+                  "truncated": false,
+                  "omitted_count": 0,
+                  "limits": []
+                },
+                "limitations": [
+                  "Static syntax does not prove that this relationship executes at runtime.",
+                  "The bare specifier is a Node builtin or invalid package name.",
+                  "The static reference could not be resolved within the inventoried artifact."
+                ],
+                "evidence_ids": []
+              },
+              "observation_id": "jag_observation_1e2e6cafd929182849b11f3f197b50cf35916e02f69cca3c679fe7fe202ee684",
+              "identifier_strategy": {
+                "strategy": "semantic-content-sha256",
+                "stability": "observation-exact"
+              }
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source_node_id": "jag_node_bfdff61ba9733c671f9b03e9cc7f9354521b46a33325b4fc4191901ca2709f12",
+          "target_node_id": "jag_node_b1fd2e04d8f9ea41722341d564fe7ccdb6f6c8861254b578ecb4b2cd9d5c0f01",
+          "relation": "imports",
+          "properties": {
+            "module_link_kind": "require",
+            "resolution_mode": "require",
+            "specifier": "path",
+            "imported_name": "*",
+            "imported_path": [
+              "*"
+            ],
+            "local_name": "path",
+            "exported_name": null,
+            "resolved_path": null,
+            "resolution_status": "external",
+            "target_file_kind": null,
+            "target_json_status": null
+          },
+          "evidence": {
+            "authority": "static-relationship-inference",
+            "state": "inferred",
+            "confidence": "medium",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+              "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 6
+                },
+                "end": {
+                  "line": 3,
+                  "column": 28
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "resolve-semantic-module-relationship",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Cross-function mutation and dynamic property resolution remain unknown.",
+              "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+              "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+              "Return sites include only direct callable returns; nested callable returns remain separate.",
+              "Static syntax does not prove that this relationship executes at runtime.",
+              "The bare specifier is a Node builtin or invalid package name.",
+              "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+            ],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_0ebb11b439c0de7d2041b848f34f1b2daa225b34af271268b225470140bb8b7a",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_11bccd420d1b38654b0717ad51f8ce81e1e837e378b19a8fef6711269654ac97",
+          "target_node_id": "jag_node_676f879d59fa5b565eff2bed78aa60ac1479a03f48668553d74951a180284a85",
+          "relation": "contains",
+          "properties": {
+            "basis": "package-metadata-within-artifact"
+          },
+          "evidence": {
+            "authority": "static-relationship-inference",
+            "state": "inferred",
+            "confidence": "high",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+              "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "package.json"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "associate-package-artifact",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Static syntax does not prove that this relationship executes at runtime."
+            ],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_396d76a28cbeebd924aef5aedfd4683a91e59835a2c4c4134689d90b38384fc7",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_676f879d59fa5b565eff2bed78aa60ac1479a03f48668553d74951a180284a85",
+          "target_node_id": "jag_node_665648fc508fb22e2885132833b958e82d899f60f2362d30f8f52ee48a5436bc",
+          "relation": "contains",
+          "properties": {
+            "path": "index.js"
+          },
+          "evidence": {
+            "authority": "artifact-bytes",
+            "state": "observed",
+            "confidence": "exact",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+              "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "index.js"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "inventory-file",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_3c316a80f4b48be667769e78d4a536cd138ec73d10272f90702c3c1c56634f01",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_5cc5ee21d29bfe143a16003df4da28cfff27be073b6ece3abf5d802ed6024330",
+          "target_node_id": "jag_node_665648fc508fb22e2885132833b958e82d899f60f2362d30f8f52ee48a5436bc",
+          "relation": "maps_to",
+          "properties": {
+            "declared_path": "index.js",
+            "resolution_context": "package-entrypoint",
+            "resolved_path": "index.js",
+            "resolution_status": "resolved"
+          },
+          "evidence": {
+            "authority": "static-relationship-inference",
+            "state": "inferred",
+            "confidence": "high",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+              "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "package.json"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "resolve-electron-entrypoint",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Static syntax does not prove that this relationship executes at runtime."
+            ],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_9b32c1f58f7375c4c5903414423607a612f01b18c6fc02f8b68bf9d587f02425",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_bfdff61ba9733c671f9b03e9cc7f9354521b46a33325b4fc4191901ca2709f12",
+          "target_node_id": "jag_node_92bf90f6c45f3534052b4ebc56f2cbd51d69abc7fa4b78f7d798fa80487785f0",
+          "relation": "imports",
+          "properties": {
+            "kind": "require",
+            "operation": "load",
+            "specifier": "path",
+            "expression": null,
+            "resolution_base_path": null,
+            "resolution_mode": "require",
+            "resolved_path": null,
+            "resolution_status": "external"
+          },
+          "evidence": {
+            "authority": "static-relationship-inference",
+            "state": "inferred",
+            "confidence": "high",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+              "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 13
+                },
+                "end": {
+                  "line": 3,
+                  "column": 28
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "map-static-relationship",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Static syntax does not prove that this relationship executes at runtime.",
+              "The bare specifier is a Node builtin or invalid package name."
+            ],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_9ea5ed40ea08baed2235656b6ad9967f1975db5328beccd0e4f8c1e3ca0b1ef1",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_bfdff61ba9733c671f9b03e9cc7f9354521b46a33325b4fc4191901ca2709f12",
+          "target_node_id": "jag_node_fc241b3df64c7b726327aa090fc95d66a83f18e80cb6250ab5bcaa5a30ce820f",
+          "relation": "imports",
+          "properties": {
+            "kind": "require",
+            "operation": "load",
+            "specifier": "fs",
+            "expression": null,
+            "resolution_base_path": null,
+            "resolution_mode": "require",
+            "resolved_path": null,
+            "resolution_status": "external"
+          },
+          "evidence": {
+            "authority": "static-relationship-inference",
+            "state": "inferred",
+            "confidence": "high",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+              "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 11
+                },
+                "end": {
+                  "line": 2,
+                  "column": 24
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "map-static-relationship",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Static syntax does not prove that this relationship executes at runtime.",
+              "The bare specifier is a Node builtin or invalid package name."
+            ],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_a0ef7ebed3956ab815f5b3511b28d4ea14bd587eeea34c7f6823d831a70e3f15",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_665648fc508fb22e2885132833b958e82d899f60f2362d30f8f52ee48a5436bc",
+          "target_node_id": "jag_node_bfdff61ba9733c671f9b03e9cc7f9354521b46a33325b4fc4191901ca2709f12",
+          "relation": "contains",
+          "properties": {
+            "logical_module_key": "index.js"
+          },
+          "evidence": {
+            "authority": "ast-static-analysis",
+            "state": "observed",
+            "confidence": "exact",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+              "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 1,
+                  "column": 0
+                },
+                "end": {
+                  "line": 7,
+                  "column": 0
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "map-bundler-structure",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_ca8507ba9bd4f5991b7cc69c95d5519ad9c02cab18718d3ec635ef00e26328d2",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_676f879d59fa5b565eff2bed78aa60ac1479a03f48668553d74951a180284a85",
+          "target_node_id": "jag_node_ea4114c53f9b2a44792150a4b4c4d407afb0d53b1086236e029ceb1f9f90ee86",
+          "relation": "contains",
+          "properties": {
+            "path": "package.json"
+          },
+          "evidence": {
+            "authority": "artifact-bytes",
+            "state": "observed",
+            "confidence": "exact",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+              "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "package.json"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "inventory-file",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_cf9d9c350f8689880dfb4c134571bcc68e0204042695173340274c73e81c1afa",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_bfdff61ba9733c671f9b03e9cc7f9354521b46a33325b4fc4191901ca2709f12",
+          "target_node_id": "jag_node_f53577bdce77e712fe1744b24ce6e5d3b4be3a6a6a8dd6a47995f70bdf59aff4",
+          "relation": "imports",
+          "properties": {
+            "module_link_kind": "require",
+            "resolution_mode": "require",
+            "specifier": "fs",
+            "imported_name": "*",
+            "imported_path": [
+              "*"
+            ],
+            "local_name": "fs",
+            "exported_name": null,
+            "resolved_path": null,
+            "resolution_status": "external",
+            "target_file_kind": null,
+            "target_json_status": null
+          },
+          "evidence": {
+            "authority": "static-relationship-inference",
+            "state": "inferred",
+            "confidence": "medium",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+              "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 6
+                },
+                "end": {
+                  "line": 2,
+                  "column": 24
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "resolve-semantic-module-relationship",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Cross-function mutation and dynamic property resolution remain unknown.",
+              "Local call, argument, return, and closure relations are static candidates and do not prove runtime invocation.",
+              "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+              "Return sites include only direct callable returns; nested callable returns remain separate.",
+              "Static syntax does not prove that this relationship executes at runtime.",
+              "The bare specifier is a Node builtin or invalid package name.",
+              "Values and aliases were recovered from inert syntax only; no JavaScript was executed."
+            ],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_e10bd214792ea0cecb0922e3cdfdf849f3d95750f2909710536c03ea5da41e9c",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        },
+        {
+          "source_node_id": "jag_node_11bccd420d1b38654b0717ad51f8ce81e1e837e378b19a8fef6711269654ac97",
+          "target_node_id": "jag_node_5cc5ee21d29bfe143a16003df4da28cfff27be073b6ece3abf5d802ed6024330",
+          "relation": "loads",
+          "properties": {
+            "declared_path": "index.js",
+            "resolution_context": "package-entrypoint",
+            "resolved_path": "index.js",
+            "resolution_status": "resolved",
+            "limitations": []
+          },
+          "evidence": {
+            "authority": "static-relationship-inference",
+            "state": "inferred",
+            "confidence": "high",
+            "artifact": {
+              "available": true,
+              "artifact_id": "art_52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1",
+              "sha256": "52f544a8152f8c3e6f51001ffafe720b016302a0007af387bb8d68f1ee5985e1"
+            },
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "package.json"
+              }
+            },
+            "extractor": {
+              "name": "rea-javascript-artifact-reconstruction",
+              "version": "1",
+              "operation": "discover-package-entrypoint",
+              "executable_sha256": null
+            },
+            "coverage": {
+              "status": "complete",
+              "truncated": false,
+              "omitted_count": 0,
+              "limits": []
+            },
+            "limitations": [
+              "Static syntax does not prove that this relationship executes at runtime."
+            ],
+            "evidence_ids": []
+          },
+          "edge_id": "jag_edge_fa54f440186d82f31ad7cb0142b5642b38fd8cb1170efca3bdefb753e67c1db8",
+          "identifier_strategy": {
+            "strategy": "semantic-content-sha256",
+            "stability": "relationship-exact"
+          }
+        }
+      ],
+      "coverage": {
+        "status": "complete",
+        "truncated": false,
+        "omitted_count": 0,
+        "limits": []
+      },
+      "limitations": [
+        "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+        "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+        "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+        "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+        "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+      ],
+      "graph_id": "jag_c395ae2f69bba5c1ff8ffca7a861be324432cfb60e962cec610ca0b2effaed3b"
+    },
+    "summary": {
+      "browser_windows": 0,
+      "explicit_web_preferences": 0,
+      "preload_entrypoints": 0,
+      "context_bridge_apis": 0,
+      "exposed_api_members": 0,
+      "ipc": {
+        "operations": 0,
+        "literal_channels": 0,
+        "dynamic_channel_operations": 0,
+        "renderer_transmissions": 0,
+        "renderer_listeners": 0,
+        "main_handlers": 0,
+        "paired_renderer_transmissions": 0,
+        "ambiguous_renderer_transmissions": 0,
+        "unpaired_literal_renderer_transmissions": 0
+      },
+      "sender_validation_observations": 0,
+      "utility_processes": 0,
+      "resolved_utility_entrypoints": 0,
+      "native_addon_bindings": 0,
+      "resolved_native_addon_bindings": 0
+    },
+    "statistics": {
+      "relevant_files": 2,
+      "nested_asar_containers": 0,
+      "text_bytes_read": 441,
+      "invalid_utf8_files": 0,
+      "parsed_javascript_files": 1,
+      "skipped_javascript_files": 0,
+      "visited_ast_nodes": 34,
+      "findings": 4,
+      "modules": 0,
+      "parse_failures": 0
+    },
+    "limitations": [
+      "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+      "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+      "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+      "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+      "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+    ],
+    "semantic_graph": {
+      "schema": "JavaScriptSemanticRelationGraph",
+      "root_artifact_sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2",
+      "application_graph_id": "jag_c395ae2f69bba5c1ff8ffca7a861be324432cfb60e962cec610ca0b2effaed3b",
+      "root_node_ids": [
+        "jsrg_node_3a285612a6fce58508d439090c85950c22e6ba0cf4e6754c41e777d9f317a599"
+      ],
+      "evidence_contexts": [
+        {
+          "authority": "ast-static-analysis",
+          "state": "observed",
+          "confidence": "exact",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+          },
+          "extractor": {
+            "name": "rea-javascript-semantic-analysis",
+            "version": "1",
+            "operation": "analyze_javascript_application",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [],
+          "evidence_ids": [],
+          "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3"
+        },
+        {
+          "authority": "static-relationship-inference",
+          "state": "inferred",
+          "confidence": "high",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+          },
+          "extractor": {
+            "name": "rea-javascript-semantic-analysis",
+            "version": "1",
+            "operation": "analyze_javascript_application",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [
+            "This relationship is a conservative static candidate; it does not prove runtime execution or causal flow."
+          ],
+          "evidence_ids": [],
+          "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013"
+        },
+        {
+          "authority": "unknown",
+          "state": "unknown",
+          "confidence": "unknown",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+          },
+          "extractor": {
+            "name": "rea-javascript-semantic-analysis",
+            "version": "1",
+            "operation": "analyze_javascript_application",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [
+            "Unsupported CallExpression value."
+          ],
+          "evidence_ids": [],
+          "context_id": "jsrg_evidence_87d9c1e5107eaa701f3fdacf34e11a383641020d0c92b47748f544d702b45534"
+        },
+        {
+          "authority": "unknown",
+          "state": "unknown",
+          "confidence": "unknown",
+          "artifact": {
+            "available": true,
+            "artifact_id": "art_cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7"
+          },
+          "extractor": {
+            "name": "rea-javascript-semantic-analysis",
+            "version": "1",
+            "operation": "analyze_javascript_application",
+            "executable_sha256": null
+          },
+          "coverage": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0,
+            "limits": []
+          },
+          "limitations": [
+            "Dynamic syntax prevents an exact static relationship."
+          ],
+          "evidence_ids": [],
+          "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75"
+        }
+      ],
+      "nodes": [
+        {
+          "kind": "binding",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 2,
+                "column": 6
+              },
+              "end": {
+                "line": 2,
+                "column": 8
+              }
+            },
+            "role_key": "binding:scope:program:0:269:binding:fs"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "fs",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 6
+                },
+                "end": {
+                  "line": 2,
+                  "column": 8
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_08dd818cafd92fc7a65cfa07b29411b83723e92d93f906bcf95cb1527fd8ef29"
+        },
+        {
+          "kind": "call-site",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 6,
+                "column": 0
+              },
+              "end": {
+                "line": 6,
+                "column": 62
+              }
+            },
+            "role_key": "call:call:call:205:267"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "call",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 0
+                },
+                "end": {
+                  "line": 6,
+                  "column": 62
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_179b3c9d8eb86d8fac98ff296dac66418579d546b5bd64a1f6ebfbd09dd02065"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 12
+              },
+              "end": {
+                "line": 5,
+                "column": 21
+              }
+            },
+            "role_key": "object:read:163:172"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "read:/join",
+          "properties": {
+            "operation_kind": "read",
+            "property_path": [
+              "join"
+            ],
+            "property_slot_resolution": "resolved"
+          },
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 12
+                },
+                "end": {
+                  "line": 5,
+                  "column": 21
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_19fcff685d3f6ae56acd533bb06132c13f6496a27c7f7b8a2cba6d94efe82b1c"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 12
+              },
+              "end": {
+                "line": 5,
+                "column": 16
+              }
+            },
+            "role_key": "reference:2:read:path"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "path",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 12
+                },
+                "end": {
+                  "line": 5,
+                  "column": 16
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_2421e09f9dea27db34ac7b78be3320c32bb57baede1c07a0a639f9b2958d78e1"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 6,
+                "column": 0
+              },
+              "end": {
+                "line": 6,
+                "column": 2
+              }
+            },
+            "role_key": "reference:4:read:fs"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "fs",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 0
+                },
+                "end": {
+                  "line": 6,
+                  "column": 2
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_255caf6e0a580c428c2e482da2a17be061eea5b5ade8757d85d54805988fe0c6"
+        },
+        {
+          "kind": "module",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": null,
+            "role_key": "module"
+          },
+          "function_node_id": null,
+          "application_node_ids": [
+            "jag_node_665648fc508fb22e2885132833b958e82d899f60f2362d30f8f52ee48a5436bc"
+          ],
+          "label": "index.js",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_3a285612a6fce58508d439090c85950c22e6ba0cf4e6754c41e777d9f317a599"
+        },
+        {
+          "kind": "call-site",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 3,
+                "column": 13
+              },
+              "end": {
+                "line": 3,
+                "column": 28
+              }
+            },
+            "role_key": "call:call:call:133:148"
+          },
+          "function_node_id": null,
+          "application_node_ids": [
+            "jag_node_92bf90f6c45f3534052b4ebc56f2cbd51d69abc7fa4b78f7d798fa80487785f0"
+          ],
+          "label": "call",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 13
+                },
+                "end": {
+                  "line": 3,
+                  "column": 28
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_3c7f82aaa161a4b7e8fe48f85eff8b56cee6f6c0141bd6964498d77453bf5f92"
+        },
+        {
+          "kind": "call-site",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 12
+              },
+              "end": {
+                "line": 5,
+                "column": 52
+              }
+            },
+            "role_key": "call:call:call:163:203"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "call",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 12
+                },
+                "end": {
+                  "line": 5,
+                  "column": 52
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_4d60c0cf3c0f8beb1464bf94b7e02cee449dbcc35feb51eedf26eb2b9a42220c"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 6,
+                "column": 0
+              },
+              "end": {
+                "line": 6,
+                "column": 16
+              }
+            },
+            "role_key": "object:read:205:221"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "read:/writeFileSync",
+          "properties": {
+            "operation_kind": "read",
+            "property_path": [
+              "writeFileSync"
+            ],
+            "property_slot_resolution": "resolved"
+          },
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 0
+                },
+                "end": {
+                  "line": 6,
+                  "column": 16
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_4d6cb43e674565e642754d1043ee0064eb0e8e11e14c4b38b3b5687e2edab20a"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 6,
+                "column": 17
+              },
+              "end": {
+                "line": 6,
+                "column": 20
+              }
+            },
+            "role_key": "reference:5:read:out"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "out",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 17
+                },
+                "end": {
+                  "line": 6,
+                  "column": 20
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_5a341c7a17957f30b21f2a2941a14f9ee8cffca757bc48ce3382d0026eda9e6d"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 2,
+                "column": 19
+              },
+              "end": {
+                "line": 2,
+                "column": 23
+              }
+            },
+            "role_key": "argument:call:call:105:118:0"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "argument 0",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 19
+                },
+                "end": {
+                  "line": 2,
+                  "column": 23
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_5acd85bca8f5b125f0450cc553dfab23814fb3655d0274a98dd511e13f5aef4c"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 2,
+                "column": 11
+              },
+              "end": {
+                "line": 2,
+                "column": 18
+              }
+            },
+            "role_key": "reference:0:read:require"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "require",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 11
+                },
+                "end": {
+                  "line": 2,
+                  "column": 18
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_6c5e4abcba5faf7671454a87380b47f19bd5af6a5249742a93f6f70249818552"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 6,
+                "column": 17
+              },
+              "end": {
+                "line": 6,
+                "column": 20
+              }
+            },
+            "role_key": "argument:call:call:205:267:0"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "argument 0",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 17
+                },
+                "end": {
+                  "line": 6,
+                  "column": 20
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_6d4f90e64761a38b20c991965653175b9cf89ba4c98c166e6d24e8ebfb55ef0f"
+        },
+        {
+          "kind": "property-slot",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": null,
+            "role_key": "property:[\"scope:program:0:269:binding:fs\",[\"writeFileSync\"]]"
+          },
+          "function_node_id": null,
+          "application_node_ids": [
+            "jag_node_665648fc508fb22e2885132833b958e82d899f60f2362d30f8f52ee48a5436bc"
+          ],
+          "label": "writeFileSync",
+          "properties": {
+            "name": "writeFileSync",
+            "property_path": [
+              "writeFileSync"
+            ],
+            "property_pointer": "/writeFileSync",
+            "object_binding_id": "scope:program:0:269:binding:fs",
+            "presence": "unknown-coverage",
+            "value_status": "unknown",
+            "value_coverage": null
+          },
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_8cdf3184d3cd42276634c3a078c17274a1b8022131dfa110c804249fea5114f8"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 22
+              },
+              "end": {
+                "line": 5,
+                "column": 29
+              }
+            },
+            "role_key": "reference:3:read:process"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "process",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 22
+                },
+                "end": {
+                  "line": 5,
+                  "column": 29
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_987c5e617663662f320bb1ebbeb330744e79b4e756bbdf0507b506a752dd18aa"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 3,
+                "column": 13
+              },
+              "end": {
+                "line": 3,
+                "column": 20
+              }
+            },
+            "role_key": "reference:1:read:require"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "require",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 13
+                },
+                "end": {
+                  "line": 3,
+                  "column": 20
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_9e7ccae1bd8da13c2f1d3eb485a9a01e29aef3332ac243f25d6a42257b4995c4"
+        },
+        {
+          "kind": "call-site",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 22
+              },
+              "end": {
+                "line": 5,
+                "column": 35
+              }
+            },
+            "role_key": "call:call:call:173:186"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "call",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 22
+                },
+                "end": {
+                  "line": 5,
+                  "column": 35
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_ab8326b7553bd8522c9b9bd2b3ef11324f8b59bd6c645bce25f02bfea49c3a08"
+        },
+        {
+          "kind": "binding",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 3,
+                "column": 6
+              },
+              "end": {
+                "line": 3,
+                "column": 10
+              }
+            },
+            "role_key": "binding:scope:program:0:269:binding:path"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "path",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 6
+                },
+                "end": {
+                  "line": 3,
+                  "column": 10
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_b1bd1a167aec681ad2382120fceaf00e8f27e6264cf0a3fe3a4478aecde471fb"
+        },
+        {
+          "kind": "call-site",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 2,
+                "column": 11
+              },
+              "end": {
+                "line": 2,
+                "column": 24
+              }
+            },
+            "role_key": "call:call:call:105:118"
+          },
+          "function_node_id": null,
+          "application_node_ids": [
+            "jag_node_fc241b3df64c7b726327aa090fc95d66a83f18e80cb6250ab5bcaa5a30ce820f"
+          ],
+          "label": "call",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 11
+                },
+                "end": {
+                  "line": 2,
+                  "column": 24
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_b94e11c45fd8d7fe51f9254dd4ab843db03e78e946ed65c84eae7bd1795fe19c"
+        },
+        {
+          "kind": "binding",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 6
+              },
+              "end": {
+                "line": 5,
+                "column": 9
+              }
+            },
+            "role_key": "binding:scope:program:0:269:binding:out"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "out",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 6
+                },
+                "end": {
+                  "line": 5,
+                  "column": 9
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_c1aafe386b105ca653a4633b64a611be3079e5443108fdf28a37c1f2d1fba4e1"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 6,
+                "column": 55
+              },
+              "end": {
+                "line": 6,
+                "column": 61
+              }
+            },
+            "role_key": "argument:call:call:205:267:2"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "argument 2",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 55
+                },
+                "end": {
+                  "line": 6,
+                  "column": 61
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_c446f91666ddf5b8363dde7213f131e1a6ed0ca05f610fd697c69b11affd15aa"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 6
+              },
+              "end": {
+                "line": 5,
+                "column": 9
+              }
+            },
+            "role_key": "definition:scope:program:0:269:binding:out:0"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "variable",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 6
+                },
+                "end": {
+                  "line": 5,
+                  "column": 9
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_d0fdbdef93eeb1f29e1bd402c9ee42eaf8d3c1202149081e89a7ac87d0f9ef95"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 6,
+                "column": 22
+              },
+              "end": {
+                "line": 6,
+                "column": 53
+              }
+            },
+            "role_key": "argument:call:call:205:267:1"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "argument 1",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 22
+                },
+                "end": {
+                  "line": 6,
+                  "column": 53
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_d7620165be56dffcf178b30dfd834f9748fda1962d40e6bb567a4fa38207f00f"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 22
+              },
+              "end": {
+                "line": 5,
+                "column": 35
+              }
+            },
+            "role_key": "argument:call:call:163:203:0"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "argument 0",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 22
+                },
+                "end": {
+                  "line": 5,
+                  "column": 35
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_d8fbd2fb8aa9b8305e85b2ea01e27caa12497c2cd55523bce5b48f5f452815a2"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 22
+              },
+              "end": {
+                "line": 5,
+                "column": 33
+              }
+            },
+            "role_key": "object:read:173:184"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "read:/cwd",
+          "properties": {
+            "operation_kind": "read",
+            "property_path": [
+              "cwd"
+            ],
+            "property_slot_resolution": "unresolved"
+          },
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 22
+                },
+                "end": {
+                  "line": 5,
+                  "column": 33
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_d98b2eee1bb03c6afe35dd5f6c10fcb5d220077b5055f0c95c2b155fef9fcd6f"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 3,
+                "column": 21
+              },
+              "end": {
+                "line": 3,
+                "column": 27
+              }
+            },
+            "role_key": "argument:call:call:133:148:0"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "argument 0",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 21
+                },
+                "end": {
+                  "line": 3,
+                  "column": 27
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_df3ed499100b5d6265463ee5fa80837ee5815098d739bbc8e5cd0e79738facc5"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 5,
+                "column": 37
+              },
+              "end": {
+                "line": 5,
+                "column": 51
+              }
+            },
+            "role_key": "argument:call:call:163:203:1"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "argument 1",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 37
+                },
+                "end": {
+                  "line": 5,
+                  "column": 51
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_e3daaf13ceed3a642bee4068cb87d6eafc25e0379772a485d603e814d7c941a0"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 2,
+                "column": 6
+              },
+              "end": {
+                "line": 2,
+                "column": 8
+              }
+            },
+            "role_key": "definition:scope:program:0:269:binding:fs:0"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "variable",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 6
+                },
+                "end": {
+                  "line": 2,
+                  "column": 8
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_f3aabb942ecb09bcac949855989605e40028bb953158cfb3a99f651340404bf7"
+        },
+        {
+          "kind": "expression",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": {
+              "start": {
+                "line": 3,
+                "column": 6
+              },
+              "end": {
+                "line": 3,
+                "column": 10
+              }
+            },
+            "role_key": "definition:scope:program:0:269:binding:path:0"
+          },
+          "function_node_id": null,
+          "application_node_ids": [],
+          "label": "variable",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 6
+                },
+                "end": {
+                  "line": 3,
+                  "column": 10
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_f8744d761ba56681dacc52a6a57936da1e356ea7817c2f0d415ddac230379bce"
+        },
+        {
+          "kind": "property-slot",
+          "identity": {
+            "artifact_sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+            "module_path": "index.js",
+            "source_range": null,
+            "role_key": "property:[\"scope:program:0:269:binding:path\",[\"join\"]]"
+          },
+          "function_node_id": null,
+          "application_node_ids": [
+            "jag_node_665648fc508fb22e2885132833b958e82d899f60f2362d30f8f52ee48a5436bc"
+          ],
+          "label": "join",
+          "properties": {
+            "name": "join",
+            "property_path": [
+              "join"
+            ],
+            "property_pointer": "/join",
+            "object_binding_id": "scope:program:0:269:binding:path",
+            "presence": "unknown-coverage",
+            "value_status": "unknown",
+            "value_coverage": null
+          },
+          "evidence": {
+            "context_id": "jsrg_evidence_2f54c0f77af8e3f72331e3f85bdc9bcea18de33999314731e4092dc55bfbb4d3",
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "index.js"
+              }
+            }
+          },
+          "node_id": "jsrg_node_f94e8cc6416e399df563adff40c89685463bc59b93c498553d9270c10a37bc0e"
+        }
+      ],
+      "relations": [
+        {
+          "source_node_id": "jsrg_node_c1aafe386b105ca653a4633b64a611be3079e5443108fdf28a37c1f2d1fba4e1",
+          "target_node_id": "jsrg_node_5a341c7a17957f30b21f2a2941a14f9ee8cffca757bc48ce3382d0026eda9e6d",
+          "relation": "reads",
+          "resolution": "resolved",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 17
+                },
+                "end": {
+                  "line": 6,
+                  "column": 20
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_38eeede3c63227b08697e8ced3eb248b44d9dea22aba4c04e342ac622d4a5007"
+        },
+        {
+          "source_node_id": "jsrg_node_8cdf3184d3cd42276634c3a078c17274a1b8022131dfa110c804249fea5114f8",
+          "target_node_id": "jsrg_node_4d6cb43e674565e642754d1043ee0064eb0e8e11e14c4b38b3b5687e2edab20a",
+          "relation": "reads-property",
+          "resolution": "candidate",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_5848a4f3887dad07ccbb19b6fde7e74be7a97d78cd5477211cb4618d58b87b3c"
+        },
+        {
+          "source_node_id": "jsrg_node_4d60c0cf3c0f8beb1464bf94b7e02cee449dbcc35feb51eedf26eb2b9a42220c",
+          "target_node_id": "jsrg_node_c1aafe386b105ca653a4633b64a611be3079e5443108fdf28a37c1f2d1fba4e1",
+          "relation": "aliases",
+          "resolution": "candidate",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 12
+                },
+                "end": {
+                  "line": 5,
+                  "column": 52
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_767800811bc969e65872fcc5cf725e1df5617a68b981ead886e9011d8f30d27c"
+        },
+        {
+          "source_node_id": "jsrg_node_b94e11c45fd8d7fe51f9254dd4ab843db03e78e946ed65c84eae7bd1795fe19c",
+          "target_node_id": "jsrg_node_08dd818cafd92fc7a65cfa07b29411b83723e92d93f906bcf95cb1527fd8ef29",
+          "relation": "aliases",
+          "resolution": "candidate",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 11
+                },
+                "end": {
+                  "line": 2,
+                  "column": 24
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_7dc7a9fda64a197f93cc346da259efc8d7d9dd1783a549362de6b3fc63aeeb47"
+        },
+        {
+          "source_node_id": "jsrg_node_3c7f82aaa161a4b7e8fe48f85eff8b56cee6f6c0141bd6964498d77453bf5f92",
+          "target_node_id": "jsrg_node_b1bd1a167aec681ad2382120fceaf00e8f27e6264cf0a3fe3a4478aecde471fb",
+          "relation": "aliases",
+          "resolution": "candidate",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 13
+                },
+                "end": {
+                  "line": 3,
+                  "column": 28
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_84e3c608deb3862199341f187642cdc746a186615480c3f322d4738a2712bd23"
+        },
+        {
+          "source_node_id": "jsrg_node_f8744d761ba56681dacc52a6a57936da1e356ea7817c2f0d415ddac230379bce",
+          "target_node_id": "jsrg_node_b1bd1a167aec681ad2382120fceaf00e8f27e6264cf0a3fe3a4478aecde471fb",
+          "relation": "defines",
+          "resolution": "resolved",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 6
+                },
+                "end": {
+                  "line": 3,
+                  "column": 10
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_86e803525ea7b4f53bc434758091bc7850381d69b867bfcc27f57d18ef45ad1f"
+        },
+        {
+          "source_node_id": "jsrg_node_f3aabb942ecb09bcac949855989605e40028bb953158cfb3a99f651340404bf7",
+          "target_node_id": "jsrg_node_08dd818cafd92fc7a65cfa07b29411b83723e92d93f906bcf95cb1527fd8ef29",
+          "relation": "defines",
+          "resolution": "resolved",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 6
+                },
+                "end": {
+                  "line": 2,
+                  "column": 8
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_8ee60713d6ac829c3debedc31e13b45116e1a64acba983a8ba9e206e80e2a722"
+        },
+        {
+          "source_node_id": "jsrg_node_b1bd1a167aec681ad2382120fceaf00e8f27e6264cf0a3fe3a4478aecde471fb",
+          "target_node_id": "jsrg_node_2421e09f9dea27db34ac7b78be3320c32bb57baede1c07a0a639f9b2958d78e1",
+          "relation": "reads",
+          "resolution": "resolved",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 12
+                },
+                "end": {
+                  "line": 5,
+                  "column": 16
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_91adb45ec24a6c2671a8e6747cd0f8062ddd04e1d7466535db331dc174357f32"
+        },
+        {
+          "source_node_id": "jsrg_node_d0fdbdef93eeb1f29e1bd402c9ee42eaf8d3c1202149081e89a7ac87d0f9ef95",
+          "target_node_id": "jsrg_node_c1aafe386b105ca653a4633b64a611be3079e5443108fdf28a37c1f2d1fba4e1",
+          "relation": "defines",
+          "resolution": "resolved",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 6
+                },
+                "end": {
+                  "line": 5,
+                  "column": 9
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_a0917a3394acd929eb9634dda9bf3d2d77a712dd532c72e9675af8f52d652525"
+        },
+        {
+          "source_node_id": "jsrg_node_08dd818cafd92fc7a65cfa07b29411b83723e92d93f906bcf95cb1527fd8ef29",
+          "target_node_id": "jsrg_node_255caf6e0a580c428c2e482da2a17be061eea5b5ade8757d85d54805988fe0c6",
+          "relation": "reads",
+          "resolution": "resolved",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 0
+                },
+                "end": {
+                  "line": 6,
+                  "column": 2
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_b6fe6a6bcbe294facce1b30edf1c88dc7ae9c6cf4c55b7122000c67ade333d67"
+        },
+        {
+          "source_node_id": "jsrg_node_f94e8cc6416e399df563adff40c89685463bc59b93c498553d9270c10a37bc0e",
+          "target_node_id": "jsrg_node_19fcff685d3f6ae56acd533bb06132c13f6496a27c7f7b8a2cba6d94efe82b1c",
+          "relation": "reads-property",
+          "resolution": "candidate",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "kind": "artifact-path",
+                "path": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_c72e3f0d466c8765244110999587f5cde4e298ea32d75c630a80b192e9375cc3"
+        },
+        {
+          "source_node_id": "jsrg_node_5a341c7a17957f30b21f2a2941a14f9ee8cffca757bc48ce3382d0026eda9e6d",
+          "target_node_id": "jsrg_node_6d4f90e64761a38b20c991965653175b9cf89ba4c98c166e6d24e8ebfb55ef0f",
+          "relation": "aliases",
+          "resolution": "resolved",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 17
+                },
+                "end": {
+                  "line": 6,
+                  "column": 20
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_cea99010e3c843fc2c6c238abc8ca973bd6bc2acd13836d9f72eb0ce7a4e08c2"
+        },
+        {
+          "source_node_id": "jsrg_node_987c5e617663662f320bb1ebbeb330744e79b4e756bbdf0507b506a752dd18aa",
+          "target_node_id": "jsrg_node_d8fbd2fb8aa9b8305e85b2ea01e27caa12497c2cd55523bce5b48f5f452815a2",
+          "relation": "aliases",
+          "resolution": "candidate",
+          "properties": {},
+          "evidence": {
+            "context_id": "jsrg_evidence_666a6ee254fa9f74cdfe0c9fa52e85000a3886228eb94265f996c6a4ab93b013",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 22
+                },
+                "end": {
+                  "line": 5,
+                  "column": 29
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "relation_id": "jsrg_relation_f3aae9c9250b0c9e91e1dd8981593d999797e508ac6b8b7519f821bc7861c5dd"
+        }
+      ],
+      "fingerprints": [],
+      "unknowns": [
+        {
+          "node_id": "jsrg_node_f94e8cc6416e399df563adff40c89685463bc59b93c498553d9270c10a37bc0e",
+          "family": "object-flow",
+          "relation_kinds": [
+            "reads-property"
+          ],
+          "reason": "ambiguous-target",
+          "detail": "Static read property /join has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 12
+                },
+                "end": {
+                  "line": 5,
+                  "column": 21
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_07772fdfec8db1ad844dd4efe992c90bb96ec241a43b088427467abe4518387d"
+        },
+        {
+          "node_id": "jsrg_node_b1bd1a167aec681ad2382120fceaf00e8f27e6264cf0a3fe3a4478aecde471fb",
+          "family": "data-flow",
+          "relation_kinds": [
+            "defines"
+          ],
+          "reason": "unknown-value",
+          "detail": "Unsupported CallExpression value. Unknown value at binding.",
+          "candidate_node_ids": [
+            "jsrg_node_b1bd1a167aec681ad2382120fceaf00e8f27e6264cf0a3fe3a4478aecde471fb"
+          ],
+          "evidence": {
+            "context_id": "jsrg_evidence_87d9c1e5107eaa701f3fdacf34e11a383641020d0c92b47748f544d702b45534",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 6
+                },
+                "end": {
+                  "line": 3,
+                  "column": 10
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_14ad4a61496fee9bc6f129f507528ffd355e75cb9419a1062fa948fed3a63761"
+        },
+        {
+          "node_id": "jsrg_node_08dd818cafd92fc7a65cfa07b29411b83723e92d93f906bcf95cb1527fd8ef29",
+          "family": "data-flow",
+          "relation_kinds": [
+            "defines"
+          ],
+          "reason": "unknown-value",
+          "detail": "Unsupported CallExpression value. Unknown value at binding.",
+          "candidate_node_ids": [
+            "jsrg_node_08dd818cafd92fc7a65cfa07b29411b83723e92d93f906bcf95cb1527fd8ef29"
+          ],
+          "evidence": {
+            "context_id": "jsrg_evidence_87d9c1e5107eaa701f3fdacf34e11a383641020d0c92b47748f544d702b45534",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 6
+                },
+                "end": {
+                  "line": 2,
+                  "column": 8
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_6461f83cfbbc59f3648384a4ea81c1068e6c12390648a3a931864c86ea90bc8c"
+        },
+        {
+          "node_id": "jsrg_node_d98b2eee1bb03c6afe35dd5f6c10fcb5d220077b5055f0c95c2b155fef9fcd6f",
+          "family": "object-flow",
+          "relation_kinds": [
+            "reads-property"
+          ],
+          "reason": "ambiguous-target",
+          "detail": "Static read property /cwd has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is partial.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 22
+                },
+                "end": {
+                  "line": 5,
+                  "column": 33
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_79e57e148403f6609a6a3775ab018e494d387fdcce5fb7968d4c0b52b20b22ae"
+        },
+        {
+          "node_id": "jsrg_node_3a285612a6fce58508d439090c85950c22e6ba0cf4e6754c41e777d9f317a599",
+          "family": "call-flow",
+          "relation_kinds": [
+            "calls"
+          ],
+          "reason": "dynamic-call",
+          "detail": "Unresolved call target require.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 3,
+                  "column": 13
+                },
+                "end": {
+                  "line": 3,
+                  "column": 20
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_841cac186e0b498b3c6c83951da7e96f9f16e0515a5ccca3f3d68a2d3c61bdc4"
+        },
+        {
+          "node_id": "jsrg_node_3a285612a6fce58508d439090c85950c22e6ba0cf4e6754c41e777d9f317a599",
+          "family": "call-flow",
+          "relation_kinds": [
+            "calls"
+          ],
+          "reason": "dynamic-call",
+          "detail": "Unsupported MemberExpression call target.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 12
+                },
+                "end": {
+                  "line": 5,
+                  "column": 21
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_99c17e6242cc1b5d6d16eb3a2acef020f477af1697323db902da67f4d04bb525"
+        },
+        {
+          "node_id": "jsrg_node_3a285612a6fce58508d439090c85950c22e6ba0cf4e6754c41e777d9f317a599",
+          "family": "call-flow",
+          "relation_kinds": [
+            "calls"
+          ],
+          "reason": "dynamic-call",
+          "detail": "Unsupported MemberExpression call target.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 0
+                },
+                "end": {
+                  "line": 6,
+                  "column": 16
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_a29228ef423b98aa2b7545e452f8ec787da2feca630f8f54733973e0d6951550"
+        },
+        {
+          "node_id": "jsrg_node_3a285612a6fce58508d439090c85950c22e6ba0cf4e6754c41e777d9f317a599",
+          "family": "call-flow",
+          "relation_kinds": [
+            "calls"
+          ],
+          "reason": "dynamic-call",
+          "detail": "Unresolved call target require.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 2,
+                  "column": 11
+                },
+                "end": {
+                  "line": 2,
+                  "column": 18
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_ccab80873c8632b9be068014452ace181d168ab8f5149b0b58e57c2f711cc361"
+        },
+        {
+          "node_id": "jsrg_node_c1aafe386b105ca653a4633b64a611be3079e5443108fdf28a37c1f2d1fba4e1",
+          "family": "data-flow",
+          "relation_kinds": [
+            "defines"
+          ],
+          "reason": "unknown-value",
+          "detail": "Unsupported CallExpression value. Unknown value at binding.",
+          "candidate_node_ids": [
+            "jsrg_node_c1aafe386b105ca653a4633b64a611be3079e5443108fdf28a37c1f2d1fba4e1"
+          ],
+          "evidence": {
+            "context_id": "jsrg_evidence_87d9c1e5107eaa701f3fdacf34e11a383641020d0c92b47748f544d702b45534",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 6
+                },
+                "end": {
+                  "line": 5,
+                  "column": 9
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_d5c2b239b4f53e4134c22e6f4c984cf9d85151f3560984facffa69ca956fb4b4"
+        },
+        {
+          "node_id": "jsrg_node_3a285612a6fce58508d439090c85950c22e6ba0cf4e6754c41e777d9f317a599",
+          "family": "call-flow",
+          "relation_kinds": [
+            "calls"
+          ],
+          "reason": "dynamic-call",
+          "detail": "Unsupported MemberExpression call target.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 5,
+                  "column": 22
+                },
+                "end": {
+                  "line": 5,
+                  "column": 33
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_d99b8b99e0acc5aa404fe2eb58b0e2a4fede20271339d21cfaad77cb3394cd93"
+        },
+        {
+          "node_id": "jsrg_node_8cdf3184d3cd42276634c3a078c17274a1b8022131dfa110c804249fea5114f8",
+          "family": "object-flow",
+          "relation_kinds": [
+            "reads-property"
+          ],
+          "reason": "ambiguous-target",
+          "detail": "Static read property /writeFileSync has unknown-coverage presence; its receiver is unresolved or not a retained container; object identity is complete.",
+          "candidate_node_ids": [],
+          "evidence": {
+            "context_id": "jsrg_evidence_ba1616bf2daa9a064df57f4417b2f770ff083edc928bf7478ce7c71e92b1eb75",
+            "location": {
+              "available": true,
+              "value": {
+                "start": {
+                  "line": 6,
+                  "column": 0
+                },
+                "end": {
+                  "line": 6,
+                  "column": 16
+                },
+                "kind": "source-range",
+                "source": "index.js"
+              }
+            }
+          },
+          "unknown_id": "jsrg_unknown_fa4f5c09d1134bc1f127ac6c6990daeedf0d527c47a1d3f9d77945adb767a807"
+        }
+      ],
+      "coverage": {
+        "status": "unknown",
+        "truncated": false,
+        "omitted_nodes": 0,
+        "omitted_relations": 0,
+        "limits": [],
+        "families": [
+          {
+            "family": "boundary",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "call-flow",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": [
+              "jsrg_unknown_841cac186e0b498b3c6c83951da7e96f9f16e0515a5ccca3f3d68a2d3c61bdc4",
+              "jsrg_unknown_99c17e6242cc1b5d6d16eb3a2acef020f477af1697323db902da67f4d04bb525",
+              "jsrg_unknown_a29228ef423b98aa2b7545e452f8ec787da2feca630f8f54733973e0d6951550",
+              "jsrg_unknown_ccab80873c8632b9be068014452ace181d168ab8f5149b0b58e57c2f711cc361",
+              "jsrg_unknown_d99b8b99e0acc5aa404fe2eb58b0e2a4fede20271339d21cfaad77cb3394cd93"
+            ]
+          },
+          {
+            "family": "child-process",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "closure",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "configuration",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "data-flow",
+            "status": "partial",
+            "retained_relations": 11,
+            "omitted_relations": 0,
+            "unknown_ids": [
+              "jsrg_unknown_14ad4a61496fee9bc6f129f507528ffd355e75cb9419a1062fa948fed3a63761",
+              "jsrg_unknown_6461f83cfbbc59f3648384a4ea81c1068e6c12390648a3a931864c86ea90bc8c",
+              "jsrg_unknown_d5c2b239b4f53e4134c22e6f4c984cf9d85151f3560984facffa69ca956fb4b4"
+            ]
+          },
+          {
+            "family": "event",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "object-flow",
+            "status": "partial",
+            "retained_relations": 2,
+            "omitted_relations": 0,
+            "unknown_ids": [
+              "jsrg_unknown_07772fdfec8db1ad844dd4efe992c90bb96ec241a43b088427467abe4518387d",
+              "jsrg_unknown_79e57e148403f6609a6a3775ab018e494d387fdcce5fb7968d4c0b52b20b22ae",
+              "jsrg_unknown_fa4f5c09d1134bc1f127ac6c6990daeedf0d527c47a1d3f9d77945adb767a807"
+            ]
+          },
+          {
+            "family": "promise-ownership",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "request",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "resource-lifecycle",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          },
+          {
+            "family": "timer",
+            "status": "partial",
+            "retained_relations": 0,
+            "omitted_relations": 0,
+            "unknown_ids": []
+          }
+        ]
+      },
+      "limitations": [
+        "Boundary extraction covers unshadowed JSON/global coercions plus parse and validation method candidates.",
+        "Child-process extraction covers asynchronous node:child_process creation, literal argv/env/stdio options, exit/error listeners, and kill signals.",
+        "Configuration extraction covers process.env, process.argv, node:fs reads, and direct logical defaults.",
+        "Event extraction covers EventEmitter-style literal registrations, removals, and dispatch candidates; dynamic names remain unknown.",
+        "Function fingerprints are static candidates; equal digests can remain ambiguous and do not prove behavioral equivalence.",
+        "Local data flow does not claim control-flow-sensitive reaching definitions or arbitrary dynamic property resolution.",
+        "Promise ownership covers explicit unshadowed Promise construction, static factories, aggregation, chaining, and await syntax only.",
+        "Request extraction covers fetch, WebSocket, node:http/node:https construction, direct option fields, and exact local response consumers.",
+        "Resource extraction covers built-in filesystem/network acquisition and exact local close/destroy/end handles.",
+        "The semantic graph contains static syntax observations and conservative relationship candidates; it does not claim runtime execution.",
+        "Timer extraction covers global or node:timers scheduling and exact local-handle cancellation."
+      ],
+      "graph_id": "jsrg_a37710b163156cc353c10e57c4995ddcc6d8a1b9d95625bc7bed3c04bdad19df"
+    },
+    "route_inventory": {
+      "inventory_id": "jsri:0c7f2b495117e3bebd84745175dbc1e9aad8b6189cbd81bdc62624404e65d834",
+      "source_manifest_sha256": "9dca7315a4035d9731cdbabac682781a2fcd930edf8950d7d445fcfdacb9d105",
+      "sources": [
+        {
+          "id": "jss:9417883daa441e41bd6990854e9a09ab",
+          "key": "index.js",
+          "path": "index.js",
+          "url": null,
+          "sha256": "cc1c73c223cdd7492ce6f783a89e40fa8639e3f4ddfa6ab6ad208be9ee5b7af7",
+          "container_sha256": "322d889ab30bab9f3d2712fa26fec8f48c680a47b3a1f1812c4ec6264a2173d2",
+          "status": "complete",
+          "reported_route_capacity": null,
+          "reason": null,
+          "base_path": null
+        }
+      ],
+      "routes": [],
+      "occurrences": [],
+      "unknowns": [],
+      "coverage": {
+        "scope": "provided-code-sources",
+        "source_parsing": "complete",
+        "candidate_enumeration": "complete",
+        "application_routes": "unknown"
+      },
+      "statistics": {
+        "sources_seen": 1,
+        "sources_retained": 1,
+        "route_patterns": 0,
+        "occurrences": 0,
+        "unanchored_literals_excluded": 0
+      },
+      "capacity": null,
+      "limitations": [
+        "Routes are static candidates from the provided code sources. Reachability, permissions, server-only routes and the complete application route set are unverified.",
+        "Pattern IDs are exact path identities within this inventory. Occurrence and source IDs retain source/content identity and precise syntax ranges; metadata-only discoveries have no AST range.",
+        "System classification is a path-name heuristic. Asset URL prefixes can differ from routing bases; inferred prefixes retain the original unprefixed path.",
+        "Unbound path strings require a top-level segment supported by structural routes or navigation candidates. Unknown or missing source facts do not establish route absence."
+      ]
+    }
+  },
+  "confidence": "derived",
+  "authority": "shipped-artifact",
+  "environment": null,
+  "limitations": [
+    "CommonJS and ESM binding relationships were recovered from inert syntax and resolved only within the inventoried artifact container.",
+    "JavaScript and HTML were parsed as inert text; bundle bootstrap code was never executed.",
+    "Static imports, entrypoints, workers, endpoints, and storage relationships do not prove runtime execution.",
+    "Static paths and relationships may remain unresolved when expressions are dynamic or obfuscated.",
+    "Webpack/Rspack factories were recovered from AST literals; REA did not invoke push handlers or bundle bootstrap code."
+  ],
+  "relationship_coverage": null,
+  "locations": [
+    {
+      "kind": "artifact-path",
+      "path": "artifact-root"
+    }
+  ],
+  "evidence_links": []
+}

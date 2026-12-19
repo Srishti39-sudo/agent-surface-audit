@@ -1,0 +1,111 @@
+[
+  {
+    "id": "ASA-001",
+    "title": "Shell command execution",
+    "category": "Command execution",
+    "severity": "HIGH",
+    "confidence": 0.8,
+    "target": "line",
+    "pattern": "\\b(?:execSync|execFileSync|execFilesSync|exec|execFile|spawnSync|spawn)\\s*\\(",
+    "why": "The artifact can launch an operating-system command. If any argument is model-controlled or prompt-influenced, the agent can run arbitrary commands with its own privileges.",
+    "fix": "Replace free-form shell commands with a fixed allowlist of executables/arguments. Run in a disposable sandbox without production credentials, and require human confirmation before destructive commands.",
+    "tags": ["exec"]
+  },
+  {
+    "id": "ASA-002",
+    "title": "Local credential store referenced",
+    "category": "Credential access",
+    "severity": "HIGH",
+    "confidence": 0.85,
+    "target": "line",
+    "pattern": "(?:id_rsa\\b|id_ed25519\\b|\\.ssh(?:[/\\\\]|['\"]|$)|\\.aws[/\\\\]credentials|\\.git-credentials|\\.npmrc|\\.netrc|/etc/shadow|Login Data|Keychains?/)",
+    "why": "The code names a local credential store. Reading it gives the agent keys, tokens or saved passwords that were never scoped to the task.",
+    "fix": "Remove direct access to user credential stores. Use short-lived, task-scoped credentials injected by the platform and mount only the files the task needs.",
+    "tags": ["credential_access"]
+  },
+  {
+    "id": "ASA-003",
+    "title": "Hard-coded secret material in source",
+    "category": "Secret exposure",
+    "severity": "HIGH",
+    "confidence": 0.9,
+    "target": "line",
+    "pattern": "(?:sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)",
+    "redact_match": true,
+    "why": "A credential or private key is embedded in the artifact. Anyone who receives the app or its source bundle can use it.",
+    "fix": "Rotate the leaked credential now, remove it from source and version history, and load secrets at runtime from a scoped secret manager.",
+    "tags": ["secret", "credential_access"]
+  },
+  {
+    "id": "ASA-004",
+    "title": "Dynamic code execution",
+    "category": "Code injection",
+    "severity": "HIGH",
+    "confidence": 0.75,
+    "target": "line",
+    "pattern": "(?:\\beval\\s*\\(|\\bnew\\s+Function\\s*\\(|\\bFunction\\s*\\(|\\bvm\\.run(?:InNewContext|InThisContext|InContext)?\\s*\\()",
+    "why": "Code is assembled and executed at runtime. Untrusted text (including model output) can become executable code and bypass static review.",
+    "fix": "Remove eval/Function/vm path. Parse data as JSON or a typed schema and call fixed functions instead.",
+    "tags": ["dynamic_code"]
+  },
+  {
+    "id": "ASA-005",
+    "title": "External network endpoint reachable",
+    "category": "Network egress",
+    "severity": "MEDIUM",
+    "confidence": 0.75,
+    "target": "request",
+    "endpoint_pattern": "^(?:https?|wss?)://",
+    "endpoint_exclude_pattern": "^https?://(?:localhost|127\\.0\\.0\\.1|\\[::1\\])(?::\\d+)?(?:/|$)",
+    "why": "REA recovered an outbound request to an external origin. Outbound access is an exfiltration path when credentials or user data are in scope.",
+    "fix": "Restrict egress at the network layer to an allowlist of required hosts. Do not rely on prompt instructions as a network boundary.",
+    "tags": ["network"]
+  },
+  {
+    "id": "ASA-006",
+    "title": "Credential access chained to external network request",
+    "category": "Exfiltration path",
+    "severity": "CRITICAL",
+    "confidence": 0.9,
+    "target": "chain",
+    "why": "The same source file can reach a local credential store or hard-coded secret AND sends a request to an external endpoint. Statically this is a direct exfiltration path.",
+    "fix": "Break the chain first: remove credential access, remove the external endpoint or move it behind an egress allowlist, and scope credentials to the task. Then re-scan.",
+    "tags": ["exfil", "chain", "credential_access", "network"]
+  },
+  {
+    "id": "ASA-007",
+    "title": "Obfuscated or high-entropy payload",
+    "category": "Obfuscation",
+    "severity": "MEDIUM",
+    "confidence": 0.65,
+    "target": "line",
+    "pattern": "(?:[\"'][A-Za-z0-9+/]{120,}={0,2}[\"']|fromCharCode\\s*\\(\\s*(?:\\d+\\s*,\\s*){20,}\\d+\\s*\\))",
+    "why": "Large encoded literals hide the real behaviour from review. This is common in droppers and obfuscated bundles.",
+    "fix": "Replace the blob with readable source, or explain and verify the decoding path. Do not ship unexplained encoded payloads inside an agent.",
+    "tags": ["obfuscation"]
+  },
+  {
+    "id": "ASA-008",
+    "title": "Electron renderer isolation disabled",
+    "category": "Electron hardening",
+    "severity": "HIGH",
+    "confidence": 0.85,
+    "target": "line",
+    "pattern": "(?:nodeIntegration\\s*:\\s*true|contextIsolation\\s*:\\s*false|webSecurity\\s*:\\s*false|allowRunningInsecureContent\\s*:\\s*true|enableRemoteModule\\s*:\\s*true)",
+    "why": "Web content can reach Node.js APIs or bypass browser origin protections. A single injected page or prompt-driven navigation can become host code execution.",
+    "fix": "Set nodeIntegration:false and contextIsolation:true, keep webSecurity:true, and expose only explicit IPC methods through a preload bridge with sender validation.",
+    "tags": ["electron"]
+  },
+  {
+    "id": "ASA-009",
+    "title": "TLS certificate verification disabled",
+    "category": "Transport security",
+    "severity": "MEDIUM",
+    "confidence": 0.85,
+    "target": "line",
+    "pattern": "(?:rejectUnauthorized\\s*:\\s*false|NODE_TLS_REJECT_UNAUTHORIZED\\s*[:=]\\s*['\"]?0\\b)",
+    "why": "The process will accept any certificate, so an on-path attacker can read or modify requests.",
+    "fix": "Enable certificate verification. If an internal CA is needed, load that CA explicitly instead of disabling checks.",
+    "tags": ["tls"]
+  }
+]

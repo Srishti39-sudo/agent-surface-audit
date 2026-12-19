@@ -1,0 +1,9 @@
+{
+  "name": "risky-agent-fixture",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "Scanner test fixture only. Do not run.",
+  "dependencies": {
+    "https": "^1.0.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "safe-agent-fixture",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "Benign fixture: writes a local greeting file only.",
+  "dependencies": {}
+}
