@@ -4,6 +4,10 @@
 
 **Wedge:** don't ask only "does this skill's prompt look malicious?" Ask **"what can this shipped agent artifact actually do?"** — shell out, read credential stores, reach external hosts, disable Electron isolation or TLS — and whether those capabilities form an exfiltration chain.
 
+![Agent Surface Audit — architecture and tech stack](docs/architecture/architecture.png)
+
+*Design source: `docs/architecture/architecture.html` · philosophy: `docs/architecture/DESIGN_PHILOSOPHY.md`.*
+
 ---
 
 ## Run
