@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from .rea_adapter import Surface
+from .trifecta import analyze as analyze_trifecta
 
 SEVERITY_ORDER = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3, "INFO": 4}
 SEVERITY_WEIGHT = {"CRITICAL": 40, "HIGH": 20, "MEDIUM": 8, "LOW": 3, "INFO": 1}
@@ -72,7 +73,7 @@ def _finding(rule: Rule, *, file: str, line: int, snippet: str, match: str | Non
     snippet_clean = snippet.strip()
     if rule.redact_match and match:
         snippet_clean = snippet_clean.replace(match, _redact(match))
-    inherit = rule.id in {"ASA-006"}
+    inherit = rule.id in {"ASA-006", "ASA-010"}
     out: dict[str, Any] = {
         "rule_id": rule.id,
         "title": rule.title,
@@ -206,12 +207,39 @@ def evaluate(surface: Surface, rules_path: Path | None = None) -> dict[str, Any]
     rules = load_rules(rules_path)
     findings = _dedupe(_line_rules(rules, surface) + _request_rules(rules, surface))
     chains = _chain_rules(rules, surface, findings)
-    all_findings = sorted(chains + findings, key=_sort_key)
+    trifecta = analyze_trifecta(surface, chains + findings)
+
+    trifecta_finding: list[dict[str, Any]] = []
+    trifecta_rule = next((r for r in rules if r.id == "ASA-010"), None)
+    if trifecta["all_present"] and trifecta_rule is not None:
+        anchor = trifecta["anchor"]
+        trifecta_finding.append(
+            _finding(
+                trifecta_rule,
+                file=anchor.get("file", "unknown"),
+                line=int(anchor.get("line") or 1),
+                snippet=anchor.get("snippet", ""),
+                extra={
+                    "evidence_chain": trifecta["chain"],
+                    "legs": {
+                        leg: {
+                            "label": data["label"],
+                            "present": data["present"],
+                            "confidence": data["confidence"],
+                        }
+                        for leg, data in trifecta["legs"].items()
+                    },
+                    "trifecta": True,
+                },
+            )
+        )
+
+    all_findings = sorted(chains + findings + trifecta_finding, key=_sort_key)
 
     counts = {sev: 0 for sev in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO")}
     for f in all_findings:
         counts[f["severity"]] = counts.get(f["severity"], 0) + 1
-    raw_score = sum(SEVERITY_WEIGHT.get(f["severity"], 0) for f in chains + findings)
+    raw_score = sum(SEVERITY_WEIGHT.get(f["severity"], 0) for f in all_findings)
     score = min(100, raw_score)
     if counts["CRITICAL"]:
         level, recommendation = "CRITICAL", "DO NOT SHIP"
@@ -224,8 +252,9 @@ def evaluate(surface: Surface, rules_path: Path | None = None) -> dict[str, Any]
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "scanner": {"name": "Agent Surface Audit", "version": "0.1.0", "rule_count": len(rules)},
+        "scanner": {"name": "Agent Surface Audit", "version": "0.2.0", "rule_count": len(rules)},
         "surface": surface.summary(),
+        "trifecta": trifecta,
         "score": score,
         "severity": level,
         "recommendation": recommendation,

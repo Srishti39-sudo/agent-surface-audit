@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-19T18:20:34+00:00",
+  "generated_at": "2026-12-21T05:40:50+00:00",
   "scanner": {
     "name": "Agent Surface Audit",
-    "version": "0.1.0",
-    "rule_count": 9
+    "version": "0.2.0",
+    "rule_count": 10
   },
   "surface": {
     "subject_name": "safe-agent",
@@ -55,6 +55,49 @@
       "version": "1"
     },
     "operation": "analyze_javascript_application"
+  },
+  "trifecta": {
+    "all_present": false,
+    "present_count": 0,
+    "missing": [
+      "Private data / credentials",
+      "Untrusted input",
+      "Egress / consequential action"
+    ],
+    "verdict": "0/3 legs found in readable source",
+    "summary": "No trifecta leg was found in the readable source. This is not proof of safety.",
+    "cut": "Runtime input paths and configs may still add a leg. Do not treat this as a clean bill of health.",
+    "confidence": 0.0,
+    "legs": {
+      "private_data": {
+        "label": "Private data / credentials",
+        "why": "The agent can reach files, environment secrets or credential stores.",
+        "present": false,
+        "confidence": 0.0,
+        "evidence": []
+      },
+      "untrusted_input": {
+        "label": "Untrusted input",
+        "why": "Text the agent did not author can enter its decision loop: web content, HTTP input, tool output or CLI input.",
+        "present": false,
+        "confidence": 0.0,
+        "evidence": []
+      },
+      "egress": {
+        "label": "Egress / consequential action",
+        "why": "The agent can send data out or run a host command. That is how stolen data leaves.",
+        "present": false,
+        "confidence": 0.0,
+        "evidence": []
+      }
+    },
+    "chain": [],
+    "anchor": {
+      "file": "unknown",
+      "line": 1,
+      "snippet": "",
+      "signal": "none"
+    }
   },
   "score": 0,
   "severity": "NONE",

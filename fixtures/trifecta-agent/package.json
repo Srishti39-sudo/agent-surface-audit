@@ -1,0 +1,7 @@
+{
+  "name": "trifecta-agent-fixture",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "Scanner test fixture: over-permissioned agent loop. Do not run.",
+  "dependencies": {}
+}

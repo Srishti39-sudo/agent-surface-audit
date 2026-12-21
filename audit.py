@@ -65,6 +65,8 @@ def main() -> int:
         f"score:    {result['score']}/100 {result['severity']} ({result['recommendation']}) · "
         f"{len(result['findings'])} findings"
     )
+    tri = result.get("trifecta") or {}
+    print(f"trifecta: {tri.get('present_count', 0)}/3 legs · {tri.get('verdict', 'not evaluated')}")
     for f in result["findings"]:
         print(f"  [{f['severity']}] {f['rule_id']} {f['title']} @ {f['file']}:{f['line']}")
     return 0

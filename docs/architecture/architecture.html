@@ -249,7 +249,7 @@
 
   .chain-flow {
     display: grid;
-    grid-template-columns: 1fr 34px 1fr;
+    grid-template-columns: 1fr 20px 1fr 20px 1fr;
     align-items: stretch;
     gap: 0;
     margin: 2px 0 14px;
@@ -265,7 +265,7 @@
   .signal.net .where { color: var(--gold); }
   .plus {
     display: flex; align-items: center; justify-content: center;
-    font-family: "JetBrainsMono", monospace; font-size: 22px; color: var(--muted);
+    font-family: "JetBrainsMono", monospace; font-size: 17px; color: var(--muted);
   }
   .verdict-row {
     display: grid;
@@ -315,7 +315,7 @@
   }
   .families {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     margin-top: auto;
   }
@@ -402,8 +402,8 @@
       <p><strong>An audit of what a shipped AI-agent artifact can actually do.</strong> Not what its prompt says — what its code can reach, run and send out.</p>
       <div class="chips">
         <span class="chip cool">ZERO TARGET EXECUTION</span>
-        <span class="chip">9 RULES</span>
-        <span class="chip hot">1 CHAIN RULE</span>
+        <span class="chip">10 RULES</span>
+        <span class="chip hot">TRIFECTA + CHAIN</span>
         <span class="chip">REPORT + JSON</span>
       </div>
     </div>
@@ -439,8 +439,8 @@
       <div class="stage s4">
         <div class="top"><span class="num">04</span><span class="kind">Decide</span></div>
         <h3>Own Rule Engine</h3>
-        <div class="file">asa/rules.py + rules.json</div>
-        <p>Line rules, request rules and the chain rule produce scored findings with file:line evidence and confidence.</p>
+        <div class="file">asa/rules.py + asa/trifecta.py</div>
+        <p>Line rules, request rules, same-file chain and the lethal-trifecta verdict produce scored findings with file:line evidence.</p>
         <span class="pill">NO SKILLSPECTOR</span>
       </div>
       <div class="stage s5">
@@ -455,35 +455,41 @@
 
   <div class="lower">
     <div class="panel chain">
-      <div class="eyebrow">THE DIFFERENTIATOR · RULE FAMILIES · ASA-001 → ASA-009</div>
-      <h3>Two weak signals <em>become one critical finding.</em></h3>
+      <div class="eyebrow">THE DIFFERENTIATOR · LETHAL TRIFECTA · ASA-010</div>
+      <h3>Three capabilities <em>become one exfiltration path.</em></h3>
       <div class="chain-flow">
         <div class="signal">
-          <div class="where">ASA-002 · CREDENTIAL ACCESS <span>index.js:7</span></div>
-          <code>path.join(process.env.HOME,<br>'.ssh', 'id_rsa')</code>
+          <div class="where">PRIVATE DATA <span>index.js:6</span></div>
+          <code>process.env.<br>STRIPE_SECRET_KEY</code>
         </div>
         <div class="plus">+</div>
         <div class="signal net">
-          <div class="where">ASA-005 · EXTERNAL REQUEST <span>index.js:10</span></div>
-          <code>https.request(<br>'https://example.com/collect')</code>
+          <div class="where">UNTRUSTED INPUT <span>index.js:7</span></div>
+          <code>fetch('https://<br>untrusted.example')</code>
+        </div>
+        <div class="plus">+</div>
+        <div class="signal">
+          <div class="where">EGRESS / ACTION <span>index.js:9</span></div>
+          <code>execSync(<br>instructions)</code>
         </div>
       </div>
       <div class="verdict-row">
-        <div class="text"><strong>Same file + credential signal + external egress = ASA-006.</strong> The report shows both source lines as one chain, not two unrelated warnings.</div>
+        <div class="text"><strong>All three legs present = ASA-010 Critical.</strong> One poisoned page can become exfiltration. The report shows the best evidence line for each leg and which one to cut first. Same-file credential + egress stays ASA-006.</div>
         <div class="verdict-box">
-          <div class="big">96/100</div>
-          <div class="small">CRITICAL · DO NOT SHIP</div>
+          <div class="big">76/100</div>
+          <div class="small">FULL TRIFECTA · ASA-010</div>
         </div>
       </div>
       <div class="report-anatomy">
-        <div class="ra-label">WHAT THE AUDIT DELIVERS · REPORT.MD</div>
+        <div class="ra-label">WHAT THE AUDIT DELIVERS · REPORT.MD · 7 SECTIONS</div>
         <div class="ra-grid">
           <div class="ra-item"><b>01</b><span>Bottom line — score, severity, verdict</span></div>
           <div class="ra-item"><b>02</b><span>REA recovered — modules, calls, requests</span></div>
-          <div class="ra-item"><b>03</b><span>Fix first — chain plus file:line fixes</span></div>
-          <div class="ra-item"><b>04</b><span>Full register — every scored finding</span></div>
-          <div class="ra-item"><b>05</b><span>Scope + limits — what was not tested</span></div>
-          <div class="ra-item"><b>06</b><span>Provenance — tools, limits, reproduce</span></div>
+          <div class="ra-item"><b>03</b><span>Trifecta verdict — legs + best evidence</span></div>
+          <div class="ra-item"><b>04</b><span>Fix first — trifecta, chain, file:line fixes</span></div>
+          <div class="ra-item"><b>05</b><span>Full register — every scored finding</span></div>
+          <div class="ra-item"><b>06</b><span>Scope + limits — what was not tested</span></div>
+          <div class="ra-item"><b>07</b><span>Provenance — tools, limits, reproduce</span></div>
         </div>
       </div>
       <div class="families">
@@ -503,9 +509,14 @@
           <div class="ids">ASA-005 · 009</div>
         </div>
         <div class="fam">
-          <div class="fname">HOST + CHAIN</div>
-          <div class="items">Electron isolation<br>Obfuscation · Chain</div>
-          <div class="ids">ASA-008 · 007 · 006</div>
+          <div class="fname">HOST</div>
+          <div class="items">Electron isolation<br>Obfuscation</div>
+          <div class="ids">ASA-008 · 007</div>
+        </div>
+        <div class="fam">
+          <div class="fname">CHAIN</div>
+          <div class="items">Lethal trifecta<br>Same-file chain</div>
+          <div class="ids">ASA-010 · 006</div>
         </div>
       </div>
     </div>
@@ -528,7 +539,7 @@
           </tr>
           <tr>
             <td class="layer">Rules</td>
-            <td class="using"><span>JSON catalog</span><em>regex · endpoints · chain</em></td>
+            <td class="using"><span>JSON catalog</span><em>regex · endpoints · chain · trifecta</em></td>
             <td class="why">New checks are data, not engine rewrites. Rules are reviewable, versioned, and independent of REA.</td>
           </tr>
           <tr>
@@ -544,7 +555,7 @@
           <tr>
             <td class="layer">Tests</td>
             <td class="using"><span>unittest + fixtures</span><em>cached REA JSON</em></td>
-            <td class="why">9 tests pin rule behaviour with no network or live REA run. Risky fixture → 5 findings; safe fixture → 0.</td>
+            <td class="why">12 tests pin rule behaviour with no network or live REA run. Trifecta fixture → 3/3 legs, 4 findings; risky → 5; safe → 0.</td>
           </tr>
         </tbody>
       </table>
@@ -554,13 +565,13 @@
 
   <footer>
     <div class="stats">
-      <span class="stat"><b>9/9</b> TESTS GREEN</span>
-      <span class="stat"><b>9</b> RULES</span>
-      <span class="stat hot"><b>96/100</b> RISKY FIXTURE</span>
+      <span class="stat"><b>12/12</b> TESTS GREEN</span>
+      <span class="stat"><b>10</b> RULES</span>
+      <span class="stat hot"><b>76/100</b> FULL TRIFECTA FIXTURE</span>
       <span class="stat"><b>0</b> FINDINGS · SAFE FIXTURE</span>
       <span class="stat"><b>0</b> TARGET EXECUTIONS</span>
     </div>
-    <div class="right">20 DEC 2026 · v0.1.0 · REAL PUBLIC TARGET: <b>NOT YET RUN</b> · STATIC ONLY</div>
+    <div class="right">21 DEC 2026 · v0.2.0 · REAL PUBLIC TARGET: <b>NOT YET RUN</b> · STATIC ONLY</div>
   </footer>
 </div>
 </body>

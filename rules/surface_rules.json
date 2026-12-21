@@ -107,5 +107,16 @@
     "why": "The process will accept any certificate, so an on-path attacker can read or modify requests.",
     "fix": "Enable certificate verification. If an internal CA is needed, load that CA explicitly instead of disabling checks.",
     "tags": ["tls"]
+  },
+  {
+    "id": "ASA-010",
+    "title": "Lethal trifecta: untrusted input + private data + egress",
+    "category": "Exfiltration path",
+    "severity": "CRITICAL",
+    "confidence": 0.8,
+    "target": "trifecta",
+    "why": "The same agent can reach private data or credentials, consumes untrusted text, and can send data out or run a host command. That is the classic indirect-prompt-injection path: one poisoned page, issue, email or tool result can become exfiltration.",
+    "fix": "Cut one leg first. Scope credentials to the task and remove long-lived secrets; allowlist egress at the network layer; or remove the untrusted input path. Then re-scan and prove the fix in a sandbox.",
+    "tags": ["trifecta", "exfil", "chain", "credential_access", "network"]
   }
 ]
